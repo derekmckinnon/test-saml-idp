@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/crewjam/saml v0.6.3
-	github.com/gin-contrib/logger v1.2.11
+	github.com/gin-contrib/logger v1.2.12
 	github.com/gin-gonic/gin v1.12.0
 	github.com/gomarkdown/markdown v0.0.0-20261124143954-1814b856890d
 	github.com/google/uuid v1.6.0

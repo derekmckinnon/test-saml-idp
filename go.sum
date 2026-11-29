@@ -134,6 +134,8 @@ github.com/gin-contrib/logger v1.2.10 h1:UslrdAYmiyxfDoLO+xjFnTWsVjgHHMZSQ3AT9J4
 github.com/gin-contrib/logger v1.2.10/go.mod h1:hoi6NmUjCjvhcnvsYRvh/BzkYl0dMHe6qfwr3cv5TCM=
 github.com/gin-contrib/logger v1.2.11 h1:kvJP9XN1WcRaxqUQvhfkAJ/fs85GjPDTTdUnFb1u3gk=
 github.com/gin-contrib/logger v1.2.11/go.mod h1:535fYQv29peVbDtE9SMX8XFYViZodm+TZDiHEep9aAg=
+github.com/gin-contrib/logger v1.2.12 h1:uFLozFhB9uU9ScN8HeJXkpiRvJufe9xHcRW+MpnM6Xo=
+github.com/gin-contrib/logger v1.2.12/go.mod h1:535fYQv29peVbDtE9SMX8XFYViZodm+TZDiHEep9aAg=
 github.com/gin-contrib/sse v0.1.0 h1:Y/yl/+YNO8GZSjAhjMsSuLt29uWRFHdHYUb5lYOV9qE=
 github.com/gin-contrib/sse v0.1.0/go.mod h1:RHrZQHXnP2xjPF+u1gW/2HnVO7nvIa9PG3Gm+fLHvGI=
 github.com/gin-contrib/sse v1.0.0 h1:y3bT1mUWUxDpW4JLQg/HnTqV4rozuW4tC9eFKTxYI9E=
