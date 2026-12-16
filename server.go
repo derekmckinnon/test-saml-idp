@@ -1,6 +1,7 @@
 package idp
 
 import (
+	"crypto/tls"
 	"github.com/crewjam/saml"
 	"github.com/crewjam/saml/samlidp"
 	"github.com/gin-contrib/logger"
@@ -9,6 +10,8 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"net/http"
 	"net/url"
+	"os"
+	"time"
 )
 
 const (
@@ -17,6 +20,7 @@ const (
 	ssoRoute             = "/sso"
 	healthRoute          = "/health"
 	defaultSessionMaxAge = 60 // 1 hour
+	defaultPort          = "8080"
 )
 
 type Server struct {
@@ -24,6 +28,8 @@ type Server struct {
 	idp    *saml.IdentityProvider
 	router *gin.Engine
 	Store  *Store
+
+	tlsCertificate *tls.Certificate
 }
 
 func New(options ServerOptions) *Server {
@@ -48,6 +54,8 @@ func New(options ServerOptions) *Server {
 		idp:    idp,
 		router: router,
 		Store:  store,
+
+		tlsCertificate: options.TLSCertificate,
 	}
 
 	idp.ServiceProviderProvider = server
@@ -239,5 +247,33 @@ func (s *Server) LoadServices(services []Service) error {
 }
 
 func (s *Server) Run() error {
-	return s.router.Run()
+	addr := resolveAddress()
+
+	if s.tlsCertificate == nil {
+		log.Info().Str("address", addr).Msg("Listening for HTTP")
+		return s.router.Run(addr)
+	}
+
+	server := &http.Server{
+		Addr:              addr,
+		Handler:           s.router,
+		ReadHeaderTimeout: 10 * time.Second,
+		TLSConfig: &tls.Config{
+			MinVersion:   tls.VersionTLS12,
+			Certificates: []tls.Certificate{*s.tlsCertificate},
+		},
+	}
+
+	log.Info().Str("address", addr).Msg("Listening for HTTPS")
+	return server.ListenAndServeTLS("", "")
+}
+
+// resolveAddress mirrors gin's behaviour of honouring the PORT environment variable
+func resolveAddress() string {
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = defaultPort
+	}
+
+	return ":" + port
 }

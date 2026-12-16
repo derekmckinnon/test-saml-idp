@@ -12,6 +12,24 @@ type Config struct {
 
 	// Optional. The number of minutes that the SAML session is valid for. Defaults to 60
 	SessionMaxAge int `mapstructure:"session_max_age"`
+
+	// Optional. Serve the IdP over HTTPS
+	TLS TLSOptions `mapstructure:"tls"`
+}
+
+type TLSOptions struct {
+	// Serve over HTTPS. Implied when both CertificatePath and KeyPath are set.
+	// If enabled without a certificate and key, a self-signed certificate is generated.
+	Enabled bool `mapstructure:"enabled"`
+
+	// Optional. PEM encoded certificate (chain) and private key used for HTTPS
+	CertificatePath string `mapstructure:"certificate"`
+	KeyPath         string `mapstructure:"key"`
+}
+
+// IsEnabled reports whether the server should be served over HTTPS
+func (o TLSOptions) IsEnabled() bool {
+	return o.Enabled || (o.CertificatePath != "" && o.KeyPath != "")
 }
 
 type Service struct {

@@ -50,6 +50,21 @@ The IdP supports a few configuration options that can be obtained from environme
 |--------|------------------------------------------------------------------------------------|-------------------------|
 | `PORT` | Controls which port that the IdP will bind to                                      | `8080`                  |
 | `HOST` | The DNS host that the IdP will use when constructing URLs in the metadata endpoint | `http://localhost:8080` |
+| `TLS_ENABLED` | Serve over HTTPS. Without a certificate and key, a self-signed certificate is generated | `false` |
+| `TLS_CERTIFICATE` | Path to a PEM certificate (chain) for HTTPS. Enables HTTPS when set with `TLS_KEY` | |
+| `TLS_KEY` | Path to the PEM private key for `TLS_CERTIFICATE` | |
+
+## HTTPS
+
+To serve the IdP over HTTPS, either set `TLS_ENABLED=true` (a self-signed certificate is generated for `localhost`
+and the hostname in `HOST`) or provide your own certificate and key via `TLS_CERTIFICATE` / `TLS_KEY` (or the `tls`
+block in `config.yml`). Make sure `HOST` uses `https://` so the metadata advertises the correct URLs:
+
+```shell
+HOST=https://localhost:8443 PORT=8443 TLS_ENABLED=true make server
+```
+
+Note that the HTTPS certificate is separate from the SAML signing certificate (`certificate` / `key`).
 
 For more complex configuration, the IdP expects a `config.yml` file to exist either beside the executable or in `/etc/test-saml-idp`.
 
