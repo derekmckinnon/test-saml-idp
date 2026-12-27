@@ -6,8 +6,8 @@ toolchain go1.27.5
 
 require (
 	github.com/crewjam/saml v0.6.5
-	github.com/gin-contrib/logger v1.2.13
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-contrib/logger v1.2.14
+	github.com/gin-gonic/gin v1.13.0
 	github.com/gomarkdown/markdown v0.0.0-20261203163025-8cdbd496c265
 	github.com/google/uuid v1.6.0
 	github.com/rs/zerolog v1.35.1
